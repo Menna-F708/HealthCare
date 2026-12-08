@@ -1,0 +1,100 @@
+/* Doctor / patient cards – new look. Loaded after Doctore.css / Patientsdoctore.css / Mode.css */
+.doc-sec {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 20px;
+  padding: 8px 20px 30px 0;
+}
+.doc-sec .box-doc.person-card {
+  position: relative;
+  width: auto;
+  height: auto;
+  margin: 0;
+  padding: 0 16px 18px;
+  gap: 0;
+  justify-content: flex-start;
+  overflow: hidden;
+  border: 1px solid #e7e7e7;
+  border-radius: 18px;
+  background: #fff;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.doc-sec .box-doc.person-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 26px rgba(16, 13, 177, 0.12);
+}
+.person-card .pc-banner {
+  align-self: stretch;
+  height: 70px;
+  margin: 0 -16px;
+  background: linear-gradient(120deg, #100db1 0%, #4a37e0 55%, #f80d38 130%);
+}
+.doc-sec .person-card .pc-photo {
+  width: 86px;
+  height: 86px;
+  margin-top: -43px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid #fff;
+  background: #eee;
+  position: relative;
+}
+.person-card .pc-badge {
+  margin-top: 10px;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #eef0ff;
+  color: #100db1;
+}
+.person-card .pc-badge.is-on { background: #e6f7ee; color: #12803f; }
+.person-card .pc-badge.is-off { background: #f1f1f4; color: #7a7a88; }
+.person-card .pc-badge.st-stable { background: #e6f7ee; color: #12803f; }
+.person-card .pc-badge.st-followup { background: #fff4de; color: #a8680a; }
+.person-card .pc-badge.st-recovering { background: #e8efff; color: #2a47c9; }
+.person-card .pc-badge.st-critical { background: #ffe5ea; color: #d20a33; }
+.person-card .text-doc { padding-top: 8px; }
+.person-card .text-doc .dr { font-size: 1rem; }
+.person-card .text-doc .family { font-size: 0.8rem; font-weight: 500; }
+.person-card .pc-meta {
+  list-style: none;
+  display: flex;
+  gap: 8px;
+  margin-top: 14px;
+  width: 100%;
+}
+.person-card .pc-meta li {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 8px 4px;
+  border-radius: 10px;
+  background: #f6f6fb;
+}
+.person-card .pc-meta strong { font-size: 0.85rem; color: #343434; }
+.person-card .pc-meta span { font-size: 0.68rem; color: #8a8a98; }
+.person-card .pc-sub { font-size: 0.75rem; color: #8a8a98; margin-top: 10px; }
+.person-card .btns { flex-direction: row; gap: 10px; margin-top: 14px; width: 100%; }
+.person-card .btns button { flex: 1; padding: 9px 10px; font-size: 0.78rem; }
+
+.dark-mode .doc-sec .box-doc.person-card { background: #050517; border-color: #3d3d3d; }
+.dark-mode .person-card .pc-photo { border-color: #050517; background: #1a1a3a; }
+.dark-mode .person-card .pc-meta li { background: #0e0e2a; }
+.dark-mode .person-card .pc-meta strong { color: #fff; }
+.dark-mode .person-card .pc-badge.is-off { background: #1a1a3a; color: #a1a1c2; }
+
+.doc-empty {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 40px 10px;
+  color: #8a8a98;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 768px) {
+  .doc-sec { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); padding-right: 7px; gap: 14px; }
+}
+@media (max-width: 480px) {
+  .doc-sec { grid-template-columns: 1fr; }
+}

@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Components Doctor</title>
+    <link rel="stylesheet" href="../Styles/Overvoewdoctore.css" />
+    <link rel="stylesheet" href="../Styles/Mode.css" />
+        <link rel="stylesheet" href="../Styles/Extras.css" />
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+      integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+  </head>
+
+  <body>
+    <!-- SIDEBAR -->
+    <aside class="sidebar close">
+      <!-- LOGO -->
+      <div class="logo" id="sidebarToggle">
+        <img src="../images/Group 53.png" alt="" />
+        <span class="logo-text">Iwosan</span>
+      </div>
+
+      <!-- MENU -->
+      <ul class="menu">
+        <li>
+          <a href="./Overview.html">
+            <img src="../images/Group (1).png" />
+            <span>Overview</span>
+          </a>
+        </li>
+
+        <li>
+          <a href="./Appointmentsdoctore.html">
+            <img src="../images/Groupappoinment.png" />
+            <span>Appointments</span>
+          </a>
+        </li>
+
+        <li>
+          <a href="./Patientsdoctore.html">
+            <img src="../images/Grouppatiet.png" />
+            <span>Patients</span>
+          </a>
+        </li>
+
+        <li>
+          <a href="./Chatsdoctore.html">
+            <img src="../images/Group (4).png" />
+            <span>Chats</span>
+          </a>
+        </li>
+
+        <li>
+          <a href="./Componentsdoctore.html">
+            <img src="../images/components.png" alt="" />
+            <span>Components</span>
+          </a>
+        </li>
+
+        <li>
+          <a href="./Settingsdoctore.html">
+            <img src="../images/Group (6).png" />
+            <span>Settings</span>
+          </a>
+        </li>
+
+        <li>
+          <a href="./Logoutdoctore.html" class="logout">
+            <img src="../images/Group (7).png" />
+            <span>Logout</span>
+          </a>
+        </li>
+      </ul>
+
+      <!-- EMERGENCY -->
+      <div class="emergency">
+        <div class="circle">
+          <img src="../images/Group (8).png" />
+        </div>
+
+        <div class="emergency-text">
+          <p>Emergency Hotlines</p>
+          <span>+234 92 928 2891</span>
+        </div>
+      </div>
+    </aside>
+
+    <div class="main-content">
+      <!-- Header -->
+      <div class="header">
+        <div class="hamburger" id="hamburger">
+          <i class="fa-solid fa-bars"></i>
+        </div>
+        <input type="text" placeholder="Search..." />
+        <div class="div-icon">
+          <i class="fa-regular fa-bell"></i>
+        </div>
+        <div class="vertical-line"></div>
+        <div class="profile-info">
+          <img id="userImage" src="../images/Portrait of Young Woman.png" />
+          <div class="profule-text">
+            <h5 id="userName">Dr. Khaled Mourad</h5>
+            <p id="userRole">Doctor</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Welcome div -->
+      <div class="welcome-mode">
+        <div class="welcome-div">
+          <p class="name">Components</p>
+        </div>
+
+        <div class="mode">
+          <input type="checkbox" id="theme-toggle" />
+          <label for="theme-toggle" class="theme-switch">
+            <span class="icon sun">☀</span>
+            <span class="icon moon">🌙</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Components -->
+      <section class="home-section">
+        <section class="extras" aria-labelledby="extrasTitle">
+          <div class="extras-head">
+            <div>
+              <h2 class="extras-title" id="extrasTitle">Additional dashboard components</h2>
+              <p class="extras-sub">
+                Extra health widgets you can drop into any page: progress rings,
+                trends, a gauge, a pain-location body map (man / woman) and a live heart-rate line.
+              </p>
+            </div>
+            <img class="extras-logo" src="../images/Group 53.png" alt="" />
+          </div>
+
+          <div class="extras-grid">
+            <div class="x-card x-rings" id="xRings"></div>
+
+            <div class="x-card x-wave-card">
+              <h4>Patients overview</h4>
+              <div class="x-wave-top">
+                <span class="x-big" id="xWaveNumber"></span>
+                <span class="x-cap" id="xWaveLabel"></span>
+              </div>
+              <div class="x-wave" id="xWave"></div>
+            </div>
+
+            <div class="x-card x-bars-card">
+              <h4>Weekly visits</h4>
+              <div class="x-bars" id="xBars"></div>
+            </div>
+
+            <div class="x-card x-gauge-card">
+              <h4>Health score</h4>
+              <div class="x-gauge" id="xGauge"></div>
+            </div>
+
+            <div class="x-card x-body-card">
+              <div class="x-body-top">
+                <h4>Pain location</h4>
+                <div class="x-seg" role="group" aria-label="Choose body">
+                  <button type="button" class="on" id="xSexMan" aria-pressed="true">Man</button>
+                  <button type="button" id="xSexWoman" aria-pressed="false">Woman</button>
+                </div>
+              </div>
+              <div class="x-body-wrap">
+                <div class="x-body" id="xBody"></div>
+                <div class="x-pain" id="xPain" aria-live="polite"></div>
+                <p class="x-body-caption" id="xBodyCaption" aria-live="polite"></p>
+                <button class="x-btn x-submit" type="button" id="xSubmit">SUBMIT</button>
+              </div>
+            </div>
+
+            <div class="x-card x-ecg-card">
+              <div class="x-ecg-top">
+                <h4>Heart rate</h4>
+                <span class="x-big"><span id="xBpm">72</span> <span class="x-cap">BPM</span></span>
+              </div>
+              <div class="x-ecg" id="xEcg"></div>
+            </div>
+          </div>
+        </section>
+      </section>
+    </div>
+
+    <script src="../Js/Extras.js"></script>
+    <script src="../Js/Headerdata.js"></script>
+    <script src="../Js/Aside.js"></script>
+      <script src="../Js/Data.js"></script>
+      <script src="../Js/Search.js"></script>
+  </body>
+</html>

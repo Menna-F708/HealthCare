@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Overview Doctore</title>
+    <link rel="stylesheet" href="../Styles/Overvoewdoctore.css" />
+    <link rel="stylesheet" href="../Styles/Mode.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/jsvectormap@1.5.3/dist/css/jsvectormap.min.css" />
+    <link rel="stylesheet" href="../Styles/Extras.css" />
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+      integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+  </head>
+
+  <body>
+    <!-- SIDEBAR -->
+    <aside class="sidebar close">
+      <!-- LOGO -->
+      <div class="logo" id="sidebarToggle">
+        <img src="../images/Group 53.png" alt="" />
+        <span class="logo-text">Iwosan</span>
+      </div>
+
+      <!-- MENU -->
+      <ul class="menu">
+        <li>
+          <a href="./Overview.html">
+            <img src="../images/Group (1).png" />
+            <span>Overview</span>
+          </a>
+        </li>
+
+        <li>
+          <a href="./Appointmentsdoctore.html">
+            <img src="../images/Groupappoinment.png" />
+            <span>Appointments</span>
+          </a>
+        </li>
+
+        <li>
+          <a href="./Patientsdoctore.html">
+            <img src="../images/Grouppatiet.png" />
+            <span>Patients</span>
+          </a>
+        </li>
+
+        <li>
+          <a href="./Chatsdoctore.html">
+            <img src="../images/Group (4).png" />
+            <span>Chats</span>
+          </a>
+        </li>
+
+        <li>
+          <a href="./Componentsdoctore.html">
+            <img src="../images/components.png" alt="" />
+            <span>Components</span>
+          </a>
+        </li>
+
+        <li>
+          <a href="./Settingsdoctore.html">
+            <img src="../images/Group (6).png" />
+            <span>Settings</span>
+          </a>
+        </li>
+
+        <li>
+          <a href="./Logoutdoctore.html" class="logout">
+            <img src="../images/Group (7).png" />
+            <span>Logout</span>
+          </a>
+        </li>
+      </ul>
+
+      <!-- EMERGENCY -->
+      <div class="emergency">
+        <div class="circle">
+          <img src="../images/Group (8).png" />
+        </div>
+
+        <div class="emergency-text">
+          <p>Emergency Hotlines</p>
+          <span>+234 92 928 2891</span>
+        </div>
+      </div>
+    </aside>
+
+    <div class="main-content">
+      <!-- Header -->
+      <div class="header">
+        <div class="hamburger" id="hamburger">
+          <i class="fa-solid fa-bars"></i>
+        </div>
+        <input type="text" placeholder="Search..." />
+        <div class="div-icon">
+          <i class="fa-regular fa-bell"></i>
+        </div>
+        <div class="vertical-line"></div>
+        <div class="profile-info">
+          <img id="userImage" src="../images/Portrait of Young Woman.png" />
+          <div class="profule-text">
+            <h5 id="userName">Dr. Khaled Mourad</h5>
+            <p id="userRole">Doctor</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Welcome div -->
+      <div class="welcome-mode">
+        <div class="welcome-div">
+          <p class="name" id="welcomeName">Welcome Dr. Khaled Mourad</p>
+          <p class="how">How’re you feeling today?</p>
+        </div>
+
+        <div class="mode">
+          <input type="checkbox" id="theme-toggle" />
+          <label for="theme-toggle" class="theme-switch">
+            <span class="icon sun">☀</span>
+            <span class="icon moon">🌙</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- MAIN CONTENT -->
+      <section class="home-section">
+        <div class="container">
+          <!-- diagnostics -->
+          <div class="card diagnostics">
+            <h3>DIAGNOSTICS</h3>
+            <div class="chart-box"><canvas id="diagnosticschart"></canvas></div>
+
+            <div class="chart-data"></div>
+          </div>
+          <!-- patients -->
+          <div class="card patients">
+            <h3>PATIENTS</h3>
+
+            <div class="chart-box"><div id="patients"></div></div>
+            <div class="chart-data"></div>
+          </div>
+
+          <!-- Health Index -->
+          <div class="card health">
+            <div class="text-health-index">
+              <p class="healthy-index">Health Index</p>
+              <div>
+                <p class="number">75%</p>
+                <p class="Patience">Patient health rate</p>
+              </div>
+            </div>
+            <div class="health-chart" id="healthChart"></div>
+          </div>
+          <!-- overall appointments -->
+          <div class="card overall">
+            <div class="card-head"><h3>OVERALL APPOINTMENTS</h3>
+              <select id="apptRange" class="range-select" aria-label="Range">
+                <option value="6" selected>6 months</option>
+                <option value="12">12 months</option>
+              </select></div>
+            <div id="appointments"></div>
+          </div>
+
+          <!-- upcoming -->
+          <div class="card upcoming">
+            <h3>UPCOMING APPOINTMENTS</h3>
+
+            <div class="person">
+              <div class="avatar"></div>
+              <div class="info">
+                <p>Dalia Kamel</p>
+                <span class="red">Emergency</span>
+              </div>
+            </div>
+
+            <div class="person">
+              <div class="avatar"></div>
+              <div class="info">
+                <p>Esraa Mahrous</p>
+                <span class="yellow">Examination</span>
+              </div>
+            </div>
+
+            <div class="person">
+              <div class="avatar"></div>
+              <div class="info">
+                <p>Waleed Soliman</p>
+                <span class="red">Emergency</span>
+              </div>
+            </div>
+
+            <div class="person">
+              <div class="avatar"></div>
+              <div class="info">
+                <p>Salma Ashraf</p>
+                <span class="yellow">Examination</span>
+              </div>
+            </div>
+
+            <div class="person">
+              <div class="avatar"></div>
+              <div class="info">
+                <p>Mahmoud Gamal</p>
+                <span class="red">Emergency</span>
+              </div>
+            </div>
+
+            <div class="person">
+              <div class="avatar"></div>
+              <div class="info">
+                <p>Nourhan Medhat</p>
+                <span class="yellow">Examination</span>
+              </div>
+            </div>
+
+            <div class="person">
+              <div class="avatar"></div>
+              <div class="info">
+                <p>Youssef Hany</p>
+                <span class="red">Emergency</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Map-->
+          <div class="card map-card">
+            <h3>COVID 19 PANDEMIC</h3>
+
+            <div class="geo">
+              <div class="geo-map">
+                <div id="world-map" class="geo-canvas" role="img" aria-label="World map. Click a country to see its numbers."></div>
+              </div>
+
+              <div class="geo-panel" aria-live="polite">
+                <p class="geo-region" id="geoRegion">WORLDWIDE</p>
+                <div class="geo-stat">
+                  <p>RECOVERY ZONES</p>
+                  <span class="recovery" data-zone="recovery">12M</span>
+                </div>
+                <div class="geo-stat">
+                  <p>NEUTRAL ZONES</p>
+                  <span class="neutral" data-zone="neutral">5M</span>
+                </div>
+                <div class="geo-stat">
+                  <p>AFFECTED ZONES</p>
+                  <span class="affected" data-zone="affected">18M</span>
+                </div>
+                <div class="geo-stat">
+                  <p>SAFE ZONE</p>
+                  <span class="safe" data-zone="safe">2M</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="geo-controls">
+              <select id="countrySelect" class="geo-select" aria-label="Select the countries">
+                <option value="">Select the countries</option>
+              </select>
+              <div class="geo-quick">
+                <button type="button" data-country="CA" aria-pressed="false">Canada</button>
+                <button type="button" data-country="GB" aria-pressed="false">UK</button>
+                <button type="button" data-country="DE" aria-pressed="false">Germany</button>
+                <button type="button" data-country="JP" aria-pressed="false">Japan</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Company Growth (Radar) -->
+          <div class="card growth">
+            <h3>COMPANY GROWTH</h3>
+
+            <div id="growth"></div>
+
+            <!-- select years -->
+            <div class="growth-select">
+              <select id="growthYear" aria-label="Select year"></select>
+            </div>
+
+            <p class="growth-text"></p>
+          </div>
+        </div>
+      </section>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+    <script src="../Js/DashboardData.js"></script>
+    <script src="../Js/Overviewdoctore.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jsvectormap@1.5.3/dist/js/jsvectormap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jsvectormap@1.5.3/dist/maps/world.js"></script>
+    <script src="../Js/Map.js"></script>
+    <script src="../Js/Headerdata.js"></script>
+    <script src="../Js/Aside.js"></script>
+      <script src="../Js/Data.js"></script>
+      <script src="../Js/Search.js"></script>
+  </body>
+</html>

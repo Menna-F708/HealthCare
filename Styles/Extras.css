@@ -1,0 +1,655 @@
+/* =====================================================================
+   Extras.css  –  loaded AFTER overview.css / Overvoewdoctore.css
+   1) Logo size
+   2) Responsive grid (mobile / tablet / desktop)
+   3) Health-index chart (responsive month labels)
+   4) Interactive map card
+   5) Additional dashboard components
+   ===================================================================== */
+
+:root {
+  --logo-size: 24px; /* sidebar logo width – change this one value to resize */
+}
+
+/* ---------- 1) Logo ---------- */
+.logo img {
+  width: var(--logo-size);
+  height: auto;
+  flex-shrink: 0;
+}
+.logo-text {
+  font-size: 18px;
+  letter-spacing: 0.2px;
+}
+
+/* dots keep their own colours in dark mode too (design shows coloured dots) */
+.dark-mode .dot.bluee { background: #2d5bff; }
+.dark-mode .dot.redd { background: #f80d38; }
+.dark-mode .dot.yelloww { background: #feca57; }
+.dark-mode .dot.purplee { background: #763cef; }
+
+/* ---------- 2) Responsive grid ---------- */
+.container > * { min-width: 0; }
+
+.card canvas,
+.card svg,
+.card .apexcharts-canvas { max-width: 100%; }
+
+/* donut / radial charts stay centred and keep their size inside the card */
+#chart, #chart-two, #patients, #growth { min-height: 200px; }
+
+@media (max-width: 767px) {
+  body { padding: 12px; }
+  .header { padding: 12px; }
+  .header input[type="text"] { width: auto; min-width: 0; }
+  .container { gap: 14px; }
+  .upcoming { max-height: 420px; overflow-y: auto; }
+}
+
+@media (min-width: 768px) and (max-width: 1199px) {
+  .container {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+  .map-card { grid-column: 1 / -1; order: 5; }
+  .growth, .upcoming { order: 6; }
+  .upcoming { max-height: 460px; overflow-y: auto; }
+  .header, .welcome-mode, .home-section { margin-left: 78px; }
+}
+
+@media (min-width: 1200px) {
+  .container > .card { align-self: stretch; }
+  .upcoming { align-self: start; max-height: 560px; overflow-y: auto; }
+}
+
+/* ---------- 3) Health index: built from data, months are a 7-column grid ---------- */
+.health .health-chart { position: relative; margin-top: auto; height: 290px; }
+.health .health-chart svg { display: block; width: 100%; height: 100%; border-radius: 0 0 12px 12px; }
+.health .health-chart .months {
+  position: absolute;
+  inset: auto 0 10px 0;
+  left: 0; bottom: 10px;
+  width: 100%;
+  height: auto;
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  font-size: 14px;
+  font-weight: 800;
+  color: #fff;
+  pointer-events: none;
+}
+.health .health-chart .months span:nth-child(n) {
+  position: static;
+  transform: none;
+  left: auto;
+  text-align: center;
+  white-space: nowrap;
+}
+.health .hbar { transition: fill 0.2s; cursor: pointer; }
+.health .hbar:hover { fill: #a6e3ff; }
+.health .hmark {
+  position: absolute;
+  width: 16px; height: 16px;
+  margin: -8px 0 0 -8px;
+  border-radius: 50%;
+  background: #fff;
+  border: 4px solid #ff2d55;
+  box-shadow: 0 0 0 4px rgba(255, 45, 85, 0.25);
+  pointer-events: none;
+  transition: left 0.25s, top 0.25s;
+}
+.health .hhover {
+  position: absolute;
+  transform: translate(-50%, -100%);
+  background: #0a0f5c;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 800;
+  padding: 6px 10px;
+  border-radius: 8px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s;
+}
+.health .hhover.show { opacity: 1; }
+@media (max-width: 420px) {
+  .health .health-chart .months { font-size: 11px; }
+}
+
+/* ---------- 4) Interactive map card ---------- */
+.map-card {
+  --geo-land: #dcdcea;
+  --geo-stroke: #ffffff;
+  --geo-hover: #9ea0ff;
+  --geo-selected: #100db1;
+  --geo-line: #d9d9e3;
+}
+.dark-mode .map-card {
+  --geo-land: #1b1b4d;
+  --geo-stroke: #050517;
+  --geo-hover: #4a4ad6;
+  --geo-selected: #f80d38;
+  --geo-line: #3d3d3d;
+}
+
+.geo {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(150px, 3fr);
+  gap: 20px;
+  align-items: center;
+  padding-bottom: 14px;
+  border-bottom: 2px solid var(--geo-line);
+}
+.geo-map { min-width: 0; }
+.geo-canvas {
+  width: 100%;
+  height: clamp(200px, 30vw, 360px);
+  position: relative;
+}
+.geo-canvas svg { width: 100%; height: 100%; }
+
+.geo-canvas path[data-code] {
+  fill: var(--geo-land) !important;
+  stroke: var(--geo-stroke) !important;
+  stroke-width: 0.6 !important;
+  cursor: pointer;
+  transition: fill 0.2s;
+}
+.geo-canvas path[data-code]:hover { fill: var(--geo-hover) !important; }
+.geo-canvas path[data-code][data-selected] { fill: var(--geo-selected) !important; }
+
+.geo-error {
+  font-size: 13px;
+  color: #888;
+  text-align: center;
+  padding: 40px 16px;
+}
+
+.geo-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-left: 20px;
+  border-left: 2px solid var(--geo-line);
+  min-width: 0;
+}
+.geo-region {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: #100db1;
+}
+.dark-mode .geo-region { color: #8a8cff; }
+
+.geo-stat { display: flex; flex-direction: column; gap: 2px; font-size: 12px; }
+.geo-stat p { color: #666; font-weight: 500; }
+.dark-mode .geo-stat p { color: var(--text-secondary); }
+.geo-stat span {
+  position: relative;
+  display: inline-block;
+  width: fit-content;
+  padding-bottom: 4px;
+  font-size: 18px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.geo-stat span::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 40%;
+  height: 3px;
+  border-radius: 2px;
+  background: currentColor;
+}
+
+.geo-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  margin-top: 14px;
+}
+.geo-select {
+  max-width: 100%;
+  border: none;
+  background: transparent;
+  color: #100db1;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 6px 4px;
+  outline: none;
+}
+.geo-select:focus-visible { box-shadow: 0 0 0 2px rgba(45, 91, 255, 0.4); border-radius: 6px; }
+.dark-mode .geo-select { color: #8a8cff; }
+.dark-mode .geo-select option { background: #0c0c35; color: #fff; }
+
+.geo-quick { display: flex; flex-wrap: wrap; gap: 6px; }
+.geo-quick button {
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: #343434;
+  font-size: 12px;
+  padding: 6px 10px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+.geo-quick button:hover { background: rgba(16, 13, 177, 0.08); }
+.geo-quick button.active { background: #100db1; color: #fff; }
+.dark-mode .geo-quick button { color: var(--text-secondary); }
+.dark-mode .geo-quick button:hover { background: #14143a; }
+.dark-mode .geo-quick button.active { background: #f80d38; color: #fff; }
+.geo-quick button:focus-visible { outline: 2px solid #2d5bff; outline-offset: 1px; }
+
+@media (max-width: 767px) {
+  .geo { grid-template-columns: 1fr; gap: 14px; }
+  .geo-panel {
+    flex-direction: row;
+    flex-wrap: wrap;
+    border-left: none;
+    border-top: 2px solid var(--geo-line);
+    padding: 14px 0 0;
+    gap: 14px 22px;
+  }
+  .geo-region { width: 100%; }
+  .geo-stat { min-width: 38%; flex: 1; }
+  .geo-controls { flex-direction: column; align-items: flex-start; }
+}
+
+/* ---------- 5) Additional dashboard components ---------- */
+.extras {
+  --x-card: #ffffff;
+  --x-border: #e5e5e5;
+  --x-text: #343434;
+  --x-muted: #8a8a98;
+  --x-track: #ececf6;
+  --x-grid: rgba(16, 13, 177, 0.1);
+  --x-blue: #100db1;
+  --x-purple: #763cef;
+  --x-red: #f80d38;
+  --x-body: #a9acb5;
+  --x-body-2: #e9eaee;
+  --x-base: #8b8e98;
+  --x-line: #5b5f6a;
+  margin-top: 28px;
+}
+.dark-mode .extras {
+  --x-card: #050517;
+  --x-border: #3d3d3d;
+  --x-text: #ffffff;
+  --x-muted: #a1a1c2;
+  --x-track: #1a1a3a;
+  --x-grid: rgba(255, 255, 255, 0.07);
+  --x-blue: #4f6bff;
+  --x-purple: #8f66ff;
+  --x-body: #30303c;
+  --x-body-2: #8d8d99;
+  --x-base: #1c1c26;
+  --x-line: #0b0b12;
+}
+
+.extras-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.extras-title { font-size: 18px; font-weight: 600; color: #f80d38; }
+.extras-sub { font-size: 12px; color: var(--x-muted); margin-top: 4px; max-width: 560px; line-height: 1.5; }
+.extras-logo { width: 26px; height: auto; flex-shrink: 0; }
+
+.extras-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 20px;
+}
+.x-card {
+  background: var(--x-card);
+  border: 1px solid var(--x-border);
+  border-radius: 16px;
+  padding: 16px;
+  min-width: 0;
+  color: var(--x-text);
+}
+.x-card h4 {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+  color: var(--x-muted);
+  margin-bottom: 10px;
+  text-transform: uppercase;
+}
+
+.x-rings { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+.x-wave-card { grid-column: span 5; }
+.x-bars-card { grid-column: span 3; }
+.x-gauge-card { grid-column: span 4; }
+.x-body-card { grid-column: span 4; }
+.x-ecg-card { grid-column: span 8; }
+
+/* rings */
+.x-ring { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.x-ring-label { font-size: 12px; color: var(--x-muted); }
+.x-ring svg { width: min(100%, 110px); height: auto; }
+.x-ring-track { fill: none; stroke: var(--x-track); stroke-width: 8; }
+.x-ring-bar {
+  fill: none;
+  stroke-width: 8;
+  stroke-linecap: round;
+  transition: stroke-dasharray 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.tone-blue .x-ring-bar { stroke: var(--x-blue); }
+.tone-red .x-ring-bar { stroke: var(--x-red); }
+.tone-purple .x-ring-bar { stroke: var(--x-purple); }
+.x-ring-text { fill: var(--x-text); font-size: 18px; font-weight: 600; }
+
+/* wave */
+.x-wave-top { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
+.x-big { font-size: 26px; font-weight: 700; color: var(--x-text); font-variant-numeric: tabular-nums; }
+.x-cap { font-size: 12px; color: var(--x-muted); }
+.x-wave svg { display: block; width: 100%; height: 170px; }
+.x-stop-a1 { stop-color: #f80d38; stop-opacity: 0.45; }
+.x-stop-a2 { stop-color: #f80d38; stop-opacity: 0.02; }
+.x-stop-b1 { stop-color: #ff8fa6; stop-opacity: 0.35; }
+.x-stop-b2 { stop-color: #ff8fa6; stop-opacity: 0.02; }
+.x-wave-line { fill: none; stroke: #f80d38; stroke-width: 2.5; stroke-linecap: round; }
+
+/* bars */
+.x-bars svg { display: block; width: 100%; height: 170px; }
+.x-grid { stroke: var(--x-grid); stroke-width: 1; stroke-dasharray: 3 4; }
+.x-bar-rail { fill: var(--x-track); }
+.x-bar { fill: var(--x-blue); transform-origin: bottom; transform-box: fill-box; animation: xGrow 0.9s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.x-bar.is-hot { fill: var(--x-red); }
+@keyframes xGrow { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+
+/* gauge */
+.x-gauge { display: flex; justify-content: center; }
+.x-gauge svg { width: min(100%, 260px); height: auto; }
+.x-gauge-track { fill: none; stroke: var(--x-track); stroke-width: 12; stroke-linecap: round; }
+.x-gauge-fill {
+  fill: none;
+  stroke: url(#xGaugeGrad);
+  stroke-width: 12;
+  stroke-linecap: round;
+  transition: stroke-dasharray 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.x-stop-g1 { stop-color: #ff6b8a; }
+.x-stop-g2 { stop-color: #4f6bff; }
+.x-tick { stroke: var(--x-muted); stroke-width: 1.4; opacity: 0.6; }
+.x-needle { transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1); }
+.x-needle polygon { fill: var(--x-red); }
+.x-hub { fill: var(--x-card); stroke: var(--x-red); stroke-width: 4; }
+.x-gauge-num { fill: var(--x-text); font-size: 30px; font-weight: 700; }
+.x-gauge-cap { fill: var(--x-muted); font-size: 10px; }
+
+/* body */
+.x-body-wrap { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.x-body svg { display: block; height: 380px; width: auto; max-width: 100%; }
+.x-m { fill: url(#xMus); stroke: var(--x-line); stroke-width: 0.7; stroke-linejoin: round; }
+.x-hi { filter: brightness(1.08); }
+.x-skull { fill: url(#xSkin); stroke: var(--x-line); stroke-width: 0.7; }
+.x-base { fill: var(--x-base); stroke: var(--x-line); stroke-width: 0.6; }
+.x-fib { fill: none; stroke: var(--x-line); stroke-width: 0.55; opacity: 0.6; stroke-linecap: round; }
+.x-bone { fill: none; stroke: #fff; stroke-width: 0.9; opacity: 0.55; stroke-linecap: round; }
+.x-stop-bd1 { stop-color: var(--x-body); }
+.x-stop-bd2 { stop-color: var(--x-body-2); }
+.x-spot { cursor: pointer; outline: none; }
+.x-spot-dot { fill: #f80d38; stroke: #fff; stroke-width: 1.5; }
+.x-spot-pulse { fill: #f80d38; opacity: 0.35; transform-box: fill-box; transform-origin: center; animation: xPulse 1.8s ease-out infinite; }
+.x-spot:focus-visible .x-spot-dot { stroke: #2d5bff; stroke-width: 3; }
+@keyframes xPulse { 0% { transform: scale(0.6); opacity: 0.55; } 100% { transform: scale(2); opacity: 0; } }
+.x-body-caption { font-size: 12px; color: var(--x-muted); text-align: center; min-height: 18px; }
+.x-body-caption strong { color: var(--x-text); }
+.x-btn {
+  border: none;
+  background: #100db1;
+  color: #fff;
+  font-size: 12px;
+  padding: 8px 22px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+.x-btn:hover { background: #2d2bd6; }
+.dark-mode .x-btn { background: #2d2bd6; }
+
+/* ECG */
+.x-ecg-top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; }
+.x-ecg svg { display: block; width: 100%; height: 190px; }
+.x-ecg-grid { fill: none; stroke: var(--x-grid); stroke-width: 1; }
+.x-ecg-ghost { fill: none; stroke: #f80d38; stroke-width: 1.6; opacity: 0.18; stroke-linejoin: round; }
+.x-ecg-line {
+  fill: none;
+  stroke: #f80d38;
+  stroke-width: 2.4;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  filter: drop-shadow(0 0 4px rgba(248, 13, 56, 0.7));
+  animation: xTrace 5s linear infinite;
+}
+.x-ecg-line.is-static { animation: none; stroke-dashoffset: 0; }
+@keyframes xTrace {
+  0% { stroke-dashoffset: 100; }
+  70% { stroke-dashoffset: 0; }
+  100% { stroke-dashoffset: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .x-bar, .x-spot-pulse, .x-ecg-line { animation: none; }
+  .x-ecg-line { stroke-dashoffset: 0; }
+}
+
+/* tablet */
+@media (max-width: 1199px) {
+  .x-wave-card { grid-column: span 12; }
+  .x-bars-card, .x-gauge-card { grid-column: span 6; }
+  .x-body-card { grid-column: span 5; }
+  .x-ecg-card { grid-column: span 7; }
+  .x-wave svg, .x-ecg svg { height: 190px; }
+}
+/* phone */
+@media (max-width: 767px) {
+  .extras { margin-top: 20px; }
+  .extras-grid { gap: 14px; }
+  .x-rings { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 18px; }
+  .x-rings .x-ring:last-child { grid-column: 1 / -1; }
+  .x-bars-card, .x-gauge-card, .x-body-card, .x-ecg-card { grid-column: span 12; }
+  .x-big { font-size: 22px; }
+  .x-body svg { height: 260px; }
+}
+@media (min-width: 768px) and (max-width: 1199px) {
+  .extras-grid { gap: 18px; }
+}
+
+/* ---------- fill the card height when neighbours are taller ---------- */
+.x-wave-card, .x-bars-card, .x-gauge-card, .x-ecg-card { display: flex; flex-direction: column; }
+.x-wave, .x-ecg { flex: 1; min-height: 170px; }
+.x-wave svg, .x-ecg svg { height: 100%; min-height: 170px; }
+.x-bars { flex: 1; display: flex; align-items: center; }
+.x-gauge { flex: 1; align-items: center; }
+
+/* "75%" was dark blue on the dark card */
+.dark-mode .text-health-index div .number { color: #ffffff !important; }
+
+
+/* =====================================================================
+   6) Charts sit exactly inside their cards + bold / large text
+   ===================================================================== */
+
+/* the charts used to overflow their 230px boxes (Apex was 380px tall) */
+.chart-box { position: relative; width: 100%; height: 260px; margin: 0 auto; }
+.chart-box canvas { width: 100% !important; height: 100% !important; }
+#diagnosticschart { width: 100% !important; height: 100% !important; margin: 0; }
+#patients { width: 100%; height: auto; margin: 0 auto; min-height: 0; }
+#patients .apexcharts-canvas { margin: 0 auto; }
+.overall #appointments { min-height: 360px; }
+
+/* card titles + text labels: bold and big */
+.card h3 {
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: 0.6px;
+  color: #4a4a68;
+}
+.dark-mode .card h3 { color: #d2d2ee; }
+.card-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 6px; }
+.card-head h3 { margin-bottom: 0; }
+.range-select {
+  border: 1px solid #ddd; border-radius: 8px; background: transparent;
+  color: #100db1; font-size: 14px; font-weight: 800; padding: 5px 8px; cursor: pointer; outline: none;
+}
+.dark-mode .range-select { color: #8a8cff; border-color: #3d3d3d; }
+.dark-mode .range-select option { background: #0c0c35; color: #fff; }
+
+.data-row { font-size: 15px; gap: 10px; }
+.data-row p { width: 96px; font-size: 15px; font-weight: 800; color: #1b1b3a; }
+.percent { width: 48px; font-size: 15px; font-weight: 800; color: #1b1b3a; }
+.dark-mode .data-row p, .dark-mode .percent { color: #fff; }
+.progress { height: 8px; }
+.dot { width: 11px; height: 11px; flex-shrink: 0; }
+
+.text-health-index .healthy-index { font-size: 1.3rem; font-weight: 800; }
+.text-health-index div .number { font-size: 3.6rem; font-weight: 800; line-height: 1; }
+.text-health-index div .Patience { font-size: 1.05rem; font-weight: 800; }
+
+.growth-select { margin-top: 6px; }
+.growth-select select {
+  padding: 8px 18px; border: 2px solid #100db1; border-radius: 10px;
+  font-size: 16px; font-weight: 800; color: #100db1; background: transparent;
+}
+.dark-mode .growth-select select { color: #8a8cff; border-color: #8a8cff; }
+.dark-mode .growth-select select option { background: #0c0c35; color: #fff; }
+.growth-text { font-size: 16px; font-weight: 800; margin-top: 12px; line-height: 1.4; }
+.dark-mode .growth-text { color: #fff; }
+#growth { min-height: 0; }
+#growth .apexcharts-canvas { margin: 0 auto; }
+
+.person .info p { font-size: 16px; font-weight: 800; }
+.person span { font-size: 14px !important; font-weight: 800 !important; }
+
+.geo-region { font-size: 15px; font-weight: 800; }
+.geo-stat { font-size: 14px; }
+.geo-stat p { font-size: 14px; font-weight: 800; color: #343434; }
+.geo-stat span { font-size: 22px; font-weight: 800; }
+.dark-mode .geo-stat p { color: #d2d2ee; }
+.geo-select { font-size: 16px; font-weight: 800; }
+.geo-quick button { font-size: 14px; font-weight: 800; }
+
+.welcome-div .name { font-size: 18px; font-weight: 800; }
+.welcome-div .how { font-size: 16px; font-weight: 600; }
+
+/* Apex text that CSS can still reach (axis, legend, data labels) */
+.apexcharts-text { font-weight: 800; }
+.apexcharts-legend-text { font-weight: 800 !important; }
+.dark-mode .apexcharts-text { fill: #fff; }
+.dark-mode .apexcharts-legend-text { color: #fff !important; }
+.apexcharts-tooltip { font-weight: 700; }
+
+/* =====================================================================
+   7) PAIN LOCATION card (man / woman) – matches the Figma design
+   ===================================================================== */
+.x-card h4 { font-size: 15px; font-weight: 800; letter-spacing: 0.6px; color: var(--x-text); }
+.dark-mode .x-card h4 { color: #d2d2ee; }
+.x-cap { font-size: 14px; font-weight: 700; }
+.x-ring-label { font-size: 15px; font-weight: 800; color: var(--x-text); }
+.x-ring-text { font-size: 19px; font-weight: 800; }
+.x-big { font-size: 30px; font-weight: 800; }
+.x-gauge-num { font-size: 32px; font-weight: 800; }
+.x-gauge-cap { font-size: 12px; font-weight: 800; }
+.extras-title { font-size: 20px; font-weight: 800; }
+.extras-sub { font-size: 14px; font-weight: 600; }
+
+.x-body-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 4px; }
+.x-body-top h4 { margin-bottom: 0; color: var(--x-text); }
+
+/* MAN / WOMAN switch */
+.x-seg { display: inline-flex; border: 1px solid var(--x-border); border-radius: 10px; overflow: hidden; background: var(--x-card); }
+.x-seg button {
+  border: none; background: transparent; color: var(--x-text);
+  font-size: 13px; font-weight: 800; letter-spacing: 0.5px; text-transform: uppercase;
+  padding: 9px 20px; cursor: pointer; transition: background 0.2s, color 0.2s;
+}
+.x-seg button.on { background: #f80d38; color: #fff; }
+.x-seg button:not(.on):hover { background: rgba(248, 13, 56, 0.08); }
+.x-seg button:focus-visible { outline: 2px solid #2d5bff; outline-offset: -2px; }
+
+.x-body svg.x-anat { display: block; width: 100%; max-width: 420px; height: auto; max-height: 470px; margin: 0 auto; }
+.x-hair { fill: #6b6e79; stroke: var(--x-line); stroke-width: 0.7; }
+.dark-mode .x-hair { fill: #15151d; }
+
+/* points */
+.x-pt { cursor: pointer; outline: none; }
+.x-hit { fill: transparent; }
+.x-dot { fill: #fff; stroke: #8b8e98; stroke-width: 1.4; opacity: 0.75; transition: r 0.15s, opacity 0.15s; }
+.x-pt:hover .x-dot, .x-pt:focus-visible .x-dot { opacity: 1; r: 6; stroke: #f80d38; }
+.x-pin { fill: #f80d38; transition: fill-opacity 0.2s; }
+.x-core { fill: #fff; }
+.x-pt.is-sel .x-pin { stroke: #fff; stroke-width: 2; }
+.x-pt:focus-visible .x-pin { stroke: #2d5bff; stroke-width: 3; }
+.x-pt .x-spot-pulse { fill: #f80d38; }
+
+/* labels with leader lines */
+.x-lbl { font-size: 13.5px; font-weight: 800; fill: var(--x-text); }
+.x-line { fill: none; stroke: var(--x-muted); stroke-width: 1.2; }
+
+/* info panel */
+.x-pain { width: 100%; min-height: 128px; text-align: left; }
+.x-hint { font-size: 14px; font-weight: 700; color: var(--x-muted); text-align: center; padding: 18px 8px; }
+.x-pain-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+.x-pain-head strong { font-size: 17px; font-weight: 800; color: var(--x-text); }
+.x-badge { font-size: 13px; font-weight: 800; padding: 4px 10px; border-radius: 20px; color: #fff; }
+.x-badge.is-mild { background: #1aa563; }
+.x-badge.is-moderate { background: #e59a00; }
+.x-badge.is-severe { background: #f80d38; }
+.x-range { width: 100%; accent-color: #f80d38; margin: 2px 0 8px; cursor: pointer; }
+.x-meaning { font-size: 14px; font-weight: 600; color: var(--x-muted); line-height: 1.5; margin-bottom: 4px; }
+.x-meaning b { color: var(--x-text); font-weight: 800; }
+.x-urgent { font-size: 14px; font-weight: 800; color: #f80d38; margin: 6px 0; }
+.x-remove { border: none; background: none; color: #f80d38; font-size: 13px; font-weight: 800; cursor: pointer; padding: 4px 0; text-decoration: underline; }
+
+.x-body-caption { font-size: 14px; font-weight: 600; color: var(--x-muted); text-align: center; min-height: 20px; }
+.x-body-caption strong { color: var(--x-text); font-weight: 800; }
+
+/* SUBMIT: wide navy pill like the Figma */
+.x-btn.x-submit {
+  width: 100%; max-width: 360px; border-radius: 999px; padding: 14px 24px;
+  font-size: 15px; font-weight: 800; letter-spacing: 1px; background: #100db1;
+}
+.x-btn.x-submit:hover { background: #2d2bd6; }
+.dark-mode .x-btn.x-submit { background: #2d2bd6; }
+
+/* the body card gets more room now that it has labels + panel */
+.x-body-card { grid-column: span 5; }
+.x-ecg-card { grid-column: span 7; }
+@media (max-width: 1199px) { .x-body-card { grid-column: span 12; } .x-ecg-card { grid-column: span 12; } }
+@media (max-width: 767px) { .x-body svg.x-anat { max-height: 420px; } }
+
+/* make the figure fill the card width (it was shrink-wrapped) */
+.x-body-wrap { align-items: stretch; }
+.x-body { width: 100%; }
+.x-body-wrap .x-submit { align-self: center; }
+.x-body svg.x-anat { max-width: 460px; max-height: 520px; }
+
+/* patient Overview still has the hand-drawn SVG: keep its month labels under the bars */
+.health-chart:not(#healthChart) .months { display: block; position: absolute; inset: auto 0 10px 0; height: 16px; }
+.health-chart:not(#healthChart) .months span:nth-child(n) { position: absolute; transform: translateX(-50%); }
+.health-chart:not(#healthChart) .months span:nth-child(1) { left: 9.2%; }
+.health-chart:not(#healthChart) .months span:nth-child(2) { left: 21.7%; }
+.health-chart:not(#healthChart) .months span:nth-child(3) { left: 34.2%; }
+.health-chart:not(#healthChart) .months span:nth-child(4) { left: 46.7%; }
+.health-chart:not(#healthChart) .months span:nth-child(5) { left: 59.2%; }
+.health-chart:not(#healthChart) .months span:nth-child(6) { left: 71.7%; }
+.health-chart:not(#healthChart) .months span:nth-child(7) { left: 84.2%; }
+
+/* heart-rate card: don't stretch the ECG to the height of the taller body card */
+.x-ecg-card { align-self: start; }
+.x-ecg-card .x-ecg { flex: none; height: 300px; }
+.x-ecg-card .x-ecg svg { height: 300px; }

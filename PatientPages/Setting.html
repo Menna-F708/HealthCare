@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="../Styles/Mode.css" />
+
+    <link rel="stylesheet" href="../Styles/Settingsdoctore.css" />
+
+    <link
+      href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+      integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <title>Setting</title>
+  </head>
+  <body>
+    <aside class="sidebar close">
+      <!-- LOGO -->
+      <div class="logo" id="sidebarToggle">
+        <img src="../images/Group 53.png" alt="" />
+        <span class="logo-text">Iwosan</span>
+      </div>
+
+      <!-- MENU -->
+      <ul class="menu">
+        <li>
+          <a href="./overview.html">
+            <img src="../images/Group (1).png" />
+            <span>Overview</span>
+          </a>
+        </li>
+
+        <li>
+          <a href="./Appoinment.html">
+            <img src="../images/Groupappoinment.png" />
+            <span>Appointments</span>
+          </a>
+        </li>
+
+        <li>
+          <a href="./Doctore.html">
+            <img src="../images/Grouppatiet.png" />
+            <span>Doctors</span>
+          </a>
+        </li>
+
+        <li>
+          <a href="./Chats.html">
+            <img src="../images/Group (4).png" />
+            <span>Chats</span>
+          </a>
+        </li>
+
+        <li>
+          <a href="./Components.html">
+            <img src="../images/components.png" alt="" />
+            <span>Components</span>
+          </a>
+        </li>
+
+        <li>
+          <a href="./Setting.html">
+            <img src="../images/Group (6).png" />
+            <span>Settings</span>
+          </a>
+        </li>
+
+        <li>
+          <a href="./Logout.html" class="logout">
+            <img src="../images/Group (7).png" />
+            <span>Logout</span>
+          </a>
+        </li>
+      </ul>
+
+      <!-- EMERGENCY -->
+      <div class="emergency">
+        <div class="circle">
+          <img src="../images/Group (8).png" />
+        </div>
+
+        <div class="emergency-text">
+          <p>Emergency Hotlines</p>
+          <span>+234 92 928 2891</span>
+        </div>
+      </div>
+    </aside>
+
+    <div class="header">
+      <div class="hamburger" id="hamburger">
+        <i class="fa-solid fa-bars"></i>
+      </div>
+      <input type="text" placeholder="Search..." />
+      <div class="div-icon">
+        <i class="fa-regular fa-bell"></i>
+      </div>
+      <div class="vertical-line"></div>
+      <div class="profile-info">
+        <img id="userImage" src="../images/Portrait of Young Woman.png" />
+        <div class="profule-text">
+          <h5 id="userName">Yara Samir</h5>
+          <p id="userRole">Patient</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Welcome div -->
+    <div class="welcome-mode">
+      <div class="welcome-div">
+        <p class="name">Setting</p>
+      </div>
+
+      <div class="mode">
+        <input type="checkbox" id="theme-toggle" />
+        <label for="theme-toggle" class="theme-switch">
+          <span class="icon sun">☀</span>
+          <span class="icon moon">🌙</span>
+        </label>
+      </div>
+    </div>
+    <!-- MAIN CONTENT -->
+
+    <div class="container-card">
+      <div class="card" id="card-details"></div>
+      <div class="security"><span>Security</span><span>›</span></div>
+    </div>
+
+    <script src="../Js/Setting.js"></script>
+    <script src="../Js/Headerdata.js"></script>
+    <script src="../Js/Aside.js"></script>
+      <script src="../Js/Data.js"></script>
+      <script src="../Js/Search.js"></script>
+  </body>
+</html>

@@ -1,0 +1,59 @@
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+ 
+/*===============
+   Auth-Section
+================ */
+.login-sec {
+  background-color: #100db1;
+}
+
+.logo-div-login {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  gap: 1rem;
+}
+.logo-div-login img {
+  width: 3.5vw;
+}
+
+/* phones & tablets: the 3.5vw logo became tiny, so give it a real size */
+@media (max-width: 1024px) {
+  .logo-div-login img {
+    width: 64px;
+  }
+}
+@media (max-width: 480px) {
+  .logo-div-login img {
+    width: 76px;
+  }
+}
+
+.login-sec .btn-login {
+  background-color: #100db1;
+}
+.login-sec .btn-login:hover {
+  background-color: #151388;
+}
+.term-condation {
+  text-decoration: underline;
+  text-decoration-color: #100db1;
+  color: #100db1;
+  font-size: 0.8rem;
+}
+
+.forget {
+  text-decoration: underline;
+  text-decoration-color: #100db1;
+  color: #100db1;
+}
+
+.login-link {
+  color: #100db1;
+}
+  
